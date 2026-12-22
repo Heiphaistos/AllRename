@@ -31,7 +31,8 @@ public sealed class PlexService : IPlexService, IDisposable
         {
             // Plex API : /library/search retourne du XML
             string url = $"{_serverUrl}/library/search?query={Uri.EscapeDataString(title)}";
-            using var response = await _http.SendAsync(WithToken(url), ct);
+            using var req = WithToken(url);
+            using var response = await _http.SendAsync(req, ct);
             if (!response.IsSuccessStatusCode) return null;
 
             // TODO: parser le XML Plex (MediaContainer > Video/Directory)
@@ -51,7 +52,8 @@ public sealed class PlexService : IPlexService, IDisposable
         if (!IsConfigured) return false;
         try
         {
-            using var response = await _http.SendAsync(WithToken(_serverUrl), ct);
+            using var req = WithToken(_serverUrl);
+            using var response = await _http.SendAsync(req, ct);
             return response.IsSuccessStatusCode;
         }
         catch { return false; }
