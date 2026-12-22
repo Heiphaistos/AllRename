@@ -30,8 +30,8 @@ public sealed class PlexService : IPlexService, IDisposable
         try
         {
             // Plex API : /library/search retourne du XML
-            string url = $"{_serverUrl}/library/search?query={Uri.EscapeDataString(title)}&X-Plex-Token={_token}";
-            var response = await _http.GetAsync(url, ct);
+            string url = $"{_serverUrl}/library/search?query={Uri.EscapeDataString(title)}";
+            using var response = await _http.SendAsync(WithToken(url), ct);
             if (!response.IsSuccessStatusCode) return null;
 
             // TODO: parser le XML Plex (MediaContainer > Video/Directory)
@@ -51,10 +51,18 @@ public sealed class PlexService : IPlexService, IDisposable
         if (!IsConfigured) return false;
         try
         {
-            var response = await _http.GetAsync($"{_serverUrl}?X-Plex-Token={_token}", ct);
+            using var response = await _http.SendAsync(WithToken(_serverUrl), ct);
             return response.IsSuccessStatusCode;
         }
         catch { return false; }
+    }
+
+    // Jeton en en-tête, jamais dans l'URL (journaux de proxy/serveur).
+    private HttpRequestMessage WithToken(string url)
+    {
+        var req = new HttpRequestMessage(HttpMethod.Get, url);
+        req.Headers.Add("X-Plex-Token", _token);
+        return req;
     }
 
     public void Dispose() => _http.Dispose();
