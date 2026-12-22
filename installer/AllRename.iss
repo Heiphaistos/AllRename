@@ -2,7 +2,7 @@
 ; Génère : AllRename_v1.0.0_Setup.exe
 
 #define AppName "AllRename"
-#define AppVersion "1.2.1"
+#define AppVersion "1.3.1"
 #define AppPublisher "Heiphaistos"
 #define AppURL "https://github.com/heiphaistos44-crypto/AllRename"
 #define AppExeName "AllRename.exe"
