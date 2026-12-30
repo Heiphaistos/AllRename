@@ -9,7 +9,7 @@ Simulation Dry-Run · TMDB API · Plex · qBittorrent · Transmission · Rollbac
 [![Version](https://img.shields.io/badge/version-1.2.0-blue?style=flat-square)](https://github.com/heiphaistos44-crypto/AllRename/releases)
 [![.NET](https://img.shields.io/badge/.NET-8.0-purple?style=flat-square)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey?style=flat-square)](https://github.com/heiphaistos44-crypto/AllRename/releases)
-[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/licence-tous%20droits%20r%C3%A9serv%C3%A9s-red?style=flat-square)](LICENSE)
 
 </div>
 
@@ -261,4 +261,4 @@ Sorties :
 
 ## Licence
 
-MIT — voir [LICENSE](LICENSE)
+© 2026 Heiphaistos. Tous droits réservés : copie, modification et redistribution interdites sans accord écrit. Voir [LICENSE](LICENSE).
